@@ -351,6 +351,7 @@ class InputEventReport:
     prizes_breakdown: str
     winners: str
     photos_link: str
+    photos: list[str] = strawberry.field(default_factory=list)
     feedback_cc: medium_str_type
     feedback_college: medium_str_type
     submitted_by: str
@@ -358,6 +359,12 @@ class InputEventReport:
 
     def to_pydantic(self):
         """Convert the input object into the backing pydantic model."""
+
+        cleaned_photos = [p.strip() for p in self.photos if p and p.strip()]
+        if len(cleaned_photos) < 2:
+            raise ValueError("At least 2 event photos are required")
+        if len(set(cleaned_photos)) != len(cleaned_photos):
+            raise ValueError("Uploaded event photos must be different")
 
         report_dict = {
             "eventid": self.eventid,
@@ -376,6 +383,7 @@ class InputEventReport:
             "prizes_breakdown": self.prizes_breakdown,
             "winners": self.winners,
             "photos_link": self.photos_link,
+            "photos": cleaned_photos,
             "feedback_cc": self.feedback_cc,
             "feedback_college": self.feedback_college,
             "submitted_by": self.submitted_by,
