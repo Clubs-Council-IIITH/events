@@ -49,6 +49,7 @@ class EventReport(BaseModel):
                                        awarded.
         winners (mtypes.long_str_type): The winners of the event.
         photos_link (mtypes.Http_Url_String): The link to the event's photos.
+        photos (List[str]): The list of uploaded event photo filenames.
         feedback_cc (mtypes.medium_str_type): Feedback on the event by CC.
         feedback_college (mtypes.medium_str_type): Feedback on the event by
                                          the college.
@@ -66,6 +67,7 @@ class EventReport(BaseModel):
     prizes_breakdown: long_str_type
     winners: long_str_type
     photos_link: Http_Url_String
+    photos: list[str] = Field(default_factory=list)
     feedback_cc: medium_str_type
     feedback_college: medium_str_type
     submitted_by: str
